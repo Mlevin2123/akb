@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#E60000;--red2:#FF1A1A;--red3:#FF4444;
+  --bg:#080808;--bg2:#111;--bg3:#161616;--bg4:#1C1C1C;
+  --white:#FFFFFF;--gray:#999;--gray2:#555;--gray3:#333;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden}
+
+/* PRELOADER */
+#preloader{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .6s ease}
+#preloader.hide{opacity:0;pointer-events:none}
+.pre-logo{font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:900;letter-spacing:-2px;animation:preGlow 1s ease-in-out infinite alternate}
+@keyframes preGlow{from{text-shadow:0 0 20px var(--red),0 0 40px var(--red)}to{text-shadow:0 0 40px var(--red),0 0 80px var(--red),0 0 120px var(--red2)}}
+.pre-bar-wrap{width:200px;height:3px;background:var(--gray3);border-radius:2px;overflow:hidden}
+.pre-bar{height:100%;background:linear-gradient(90deg,var(--red),var(--red2));width:0;animation:preLoad 1.8s ease forwards}
+@keyframes preLoad{to{width:100%}}
+.pre-txt{font-size:12px;color:var(--gray);letter-spacing:3px;text-transform:uppercase}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,8,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(230,0,0,.15)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;letter-spacing:-1px;cursor:pointer;text-shadow:0 0 20px rgba(230,0,0,.5)}
+.logo span{color:var(--red)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:var(--gray);font-size:14px;font-weight:600;text-decoration:none;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--red);color:var(--white)!important;padding:8px 20px;border-radius:4px;font-size:13px!important;transition:all .2s!important}
+.nav-cta:hover{background:var(--red2)!important;box-shadow:0 0 20px rgba(230,0,0,.4)!important}
+.nav-badge{font-size:10px;background:var(--red);color:white;padding:2px 6px;border-radius:3px;font-weight:700;vertical-align:super;letter-spacing:0}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:64px}
+.hero-bg{position:absolute;inset:0}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(230,0,0,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(230,0,0,.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-grad{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(230,0,0,.12) 0%,transparent 70%)}
+.hero-content{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(230,0,0,.1);border:1px solid rgba(230,0,0,.3);padding:6px 16px;border-radius:40px;font-size:12px;color:var(--red2);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;animation:fadeUp .8s ease both}
+.hero-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 1.5s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,6vw,88px);font-weight:900;line-height:.95;letter-spacing:-2px;animation:fadeUp .8s .2s ease both}
+h1 .red{color:var(--red);text-shadow:0 0 40px rgba(230,0,0,.3)}
+h1 .outline{-webkit-text-stroke:2px var(--white);color:transparent}
+.hero-sub{font-size:18px;color:var(--gray);font-weight:400;line-height:1.6;margin:24px 0 40px;max-width:500px;animation:fadeUp .8s .4s ease both}
+.hero-sub strong{color:var(--white);font-weight:700}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .8s .6s ease both}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:white;padding:16px 36px;border-radius:6px;font-size:15px;font-weight:800;letter-spacing:.5px;border:none;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;text-transform:uppercase}
+.btn-primary:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 8px 40px rgba(230,0,0,.5)}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;background:transparent;color:white;padding:16px 36px;border-radius:6px;font-size:15px;font-weight:800;letter-spacing:.5px;border:2px solid rgba(255,255,255,.2);cursor:pointer;transition:all .25s;text-transform:uppercase}
+.btn-secondary:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:40px;margin-top:48px;animation:fadeUp .8s .8s ease both}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:900;color:var(--white);line-height:1}
+.stat-num span{color:var(--red)}
+.stat-label{font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:2px;margin-top:4px}
+.hero-right{animation:fadeRight .8s .3s ease both;position:relative}
+.hero-card-preview{background:var(--bg2);border:1px solid rgba(230,0,0,.2);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 0 80px rgba(230,0,0,.08)}
+.hcp-header{display:flex;align-items:center;justify-content:space-between}
+.hcp-title{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.hcp-live{display:flex;align-items:center;gap:6px;font-size:11px;color:#00cc66;font-weight:700}
+.hcp-live::before{content:'';width:6px;height:6px;background:#00cc66;border-radius:50%;animation:pulse 1s infinite}
+.mini-card{background:var(--bg3);border:1px solid var(--gray3);border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;transition:all .3s;cursor:pointer}
+.mini-card:hover{border-color:rgba(230,0,0,.4);box-shadow:0 4px 24px rgba(230,0,0,.15);transform:translateX(4px)}
+.mc-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.mc-info{flex:1}
+.mc-name{font-size:14px;font-weight:700;margin-bottom:4px}
+.mc-meta{font-size:12px;color:var(--gray)}
+.mc-price{text-align:right}
+.mc-amount{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--white)}
+.mc-badge{font-size:10px;padding:2px 8px;border-radius:3px;font-weight:700;display:block;margin-top:2px;text-align:center}
+.badge-shared{background:rgba(230,0,0,.15);color:var(--red2);border:1px solid rgba(230,0,0,.2)}
+.badge-priv{background:rgba(255,215,0,.08);color:#FFD700;border:1px solid rgba(255,215,0,.2)}
+.hcp-footer{display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--gray3)}
+.hcp-foot-txt{font-size:12px;color:var(--gray)}
+.hcp-foot-btn{background:var(--red);color:white;border:none;padding:8px 20px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.hcp-foot-btn:hover{background:var(--red2);box-shadow:0 0 16px rgba(230,0,0,.4)}
+
+/* TRUST BAR */
+.trust-bar{border-top:1px solid var(--gray3);border-bottom:1px solid var(--gray3);background:var(--bg2);padding:20px 0;overflow:hidden}
+.trust-track{display:flex;gap:60px;animation:slide 20s linear infinite;width:max-content}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gray);font-weight:600;white-space:nowrap}
+.trust-icon{font-size:18px}
+.trust-val{color:var(--white);font-weight:700}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION */
+section{padding:100px 0}
+.container{max-width:1400px;margin:0 auto;padding:0 24px}
+.section-tag{font-size:11px;color:var(--red);text-transform:uppercase;letter-spacing:4px;font-weight:700;margin-bottom:16px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,5vw,64px);font-weight:900;line-height:.95;letter-spacing:-1px;margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--gray);max-width:500px;line-height:1.7}
+
+/* CATEGORIES */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:48px}
+.cat-card{background:var(--bg2);border:1px solid var(--gray3);border-radius:12px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;transition:all .3s;text-align:center;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(230,0,0,.1),transparent 70%);opacity:0;transition:opacity .3s}
+.cat-card:hover::before{opacity:1}
+.cat-card:hover{border-color:rgba(230,0,0,.4);transform:translateY(-4px);box-shadow:0 8px 32px rgba(230,0,0,.15)}
+.cat-emoji{font-size:32px;line-height:1}
+.cat-name{font-size:13px;font-weight:700;color:var(--white)}
+.cat-count{font-size:11px;color:var(--red);font-weight:600}
+.cat-arrow{position:absolute;top:12px;right:12px;font-size:14px;color:var(--gray2);transition:color .2s}
+.cat-card:hover .cat-arrow{color:var(--red)}
+
+/* PRODUCTS */
+.prod-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:gap}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.filter-btn{background:var(--bg2);border:1px solid var(--gray3);color:var(--gray);padding:8px 20px;border-radius:40px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.filter-btn.active,.filter-btn:hover{background:var(--red);border-color:var(--red);color:white}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.prod-card{background:var(--bg2);border:1px solid var(--gray3);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .3s;position:relative}
+.prod-card::after{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:0 0 0 0 rgba(230,0,0,0);transition:box-shadow .3s;pointer-events:none}
+.prod-card:hover::after{box-shadow:0 0 40px rgba(230,0,0,.2)}
+.prod-card:hover{border-color:rgba(230,0,0,.35);transform:translateY(-6px)}
+.pc-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;overflow:hidden}
+.pc-img-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(230,0,0,.08),rgba(8,8,8,0))}
+.pc-badges{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+.pc-badge{font-size:10px;padding:3px 8px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.hot{background:var(--red);color:white}
+.new{background:#FF6B00;color:white}
+.pop{background:#7B2FBE;color:white}
+.pc-body{padding:18px}
+.pc-name{font-size:16px;font-weight:800;margin-bottom:6px}
+.pc-type{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.type-pill{font-size:10px;padding:3px 10px;border-radius:3px;font-weight:700;text-transform:uppercase}
+.pc-stars{display:flex;align-items:center;gap:4px;margin-bottom:12px}
+.star{color:var(--red);font-size:14px}
+.rating-num{font-size:13px;font-weight:700;margin-left:4px}
+.reviews{font-size:12px;color:var(--gray);margin-left:2px}
+.pc-delivery{display:flex;align-items:center;gap:6px;font-size:12px;color:#00cc66;font-weight:600;margin-bottom:14px}
+.pc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--gray3)}
+.pc-price-wrap{}
+.pc-was{font-size:12px;color:var(--gray);text-decoration:line-through}
+.pc-price{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;color:var(--white);line-height:1}
+.pc-period{font-size:12px;color:var(--gray)}
+.pc-buy{background:var(--red);color:white;border:none;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:.5px}
+.pc-buy:hover{background:var(--red2);box-shadow:0 4px 20px rgba(230,0,0,.5);transform:scale(1.05)}
+
+/* PRODUCT DETAIL MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(8px)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);border:1px solid rgba(230,0,0,.2);border-radius:20px;width:min(90vw,760px);max-height:85vh;overflow-y:auto;position:relative;transform:scale(.95) translateY(20px);transition:transform .3s}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-close{position:absolute;top:20px;right:20px;background:var(--bg3);border:1px solid var(--gray3);color:var(--gray);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;z-index:10;transition:all .2s}
+.modal-close:hover{background:rgba(230,0,0,.2);border-color:var(--red);color:var(--red)}
+.modal-hero{background:linear-gradient(135deg,var(--bg3),rgba(230,0,0,.05));padding:40px;display:flex;align-items:center;gap:24px}
+.modal-icon{font-size:64px}
+.modal-h{flex:1}
+.modal-h h2{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;margin-bottom:8px}
+.modal-h p{color:var(--gray);font-size:15px}
+.modal-body{padding:32px}
+.benefits-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.benefit{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.benefit-icon{width:28px;height:28px;background:rgba(230,0,0,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:var(--red)}
+.price-box{background:var(--bg3);border:2px solid rgba(230,0,0,.2);border-radius:12px;padding:24px;display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.price-left .old{font-size:14px;color:var(--gray);text-decoration:line-through}
+.price-left .new{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:var(--white);line-height:1}
+.price-left .per{font-size:14px;color:var(--gray)}
+.save-badge{background:rgba(0,200,80,.1);border:1px solid rgba(0,200,80,.3);color:#00cc66;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:700}
+.buy-big{display:block;width:100%;background:linear-gradient(90deg,var(--red),#FF3333);color:white;border:none;padding:18px;border-radius:10px;font-size:16px;font-weight:900;cursor:pointer;margin-top:20px;letter-spacing:1px;text-transform:uppercase;transition:all .3s;position:relative;overflow:hidden}
+.buy-big::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .5s}
+.buy-big:hover::before{transform:translateX(100%)}
+.buy-big:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(230,0,0,.5)}
+.guarantee{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--gray);margin-top:12px}
+
+/* CHECKOUT */
+.checkout-section{background:var(--bg2);border:1px solid var(--gray3);border-radius:20px;padding:32px;margin-top:24px}
+.checkout-title{font-size:16px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.form-group{margin-bottom:16px}
+.form-label{font-size:12px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:block}
+.form-input{width:100%;background:var(--bg3);border:1px solid var(--gray3);border-radius:8px;padding:12px 16px;color:var(--white);font-size:14px;font-family:'Barlow',sans-serif;outline:none;transition:all .2s}
+.form-input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(230,0,0,.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.payment-methods{display:flex;gap:8px;margin-bottom:20px}
+.pay-method{flex:1;background:var(--bg3);border:1px solid var(--gray3);border-radius:8px;padding:10px;text-align:center;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.pay-method.active{border-color:var(--red);color:var(--red)}
+.stripe-badge{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--gray);margin-top:16px}
+
+/* ACCOUNTS PAGE */
+.accounts-section{display:none}
+.accounts-section.active{display:block}
+.account-card{background:var(--bg2);border:1px solid rgba(230,0,0,.15);border-radius:16px;overflow:hidden;margin-bottom:16px;transition:all .3s}
+.account-card:hover{border-color:rgba(230,0,0,.3)}
+.ac-header{background:linear-gradient(90deg,rgba(230,0,0,.08),transparent);padding:20px 24px;display:flex;align-items:center;gap:16px;border-bottom:1px solid rgba(230,0,0,.1)}
+.ac-icon{font-size:36px}
+.ac-info{flex:1}
+.ac-name{font-size:18px;font-weight:800;margin-bottom:4px}
+.ac-meta{font-size:13px;color:var(--gray);display:flex;gap:12px}
+.ac-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#00cc66}
+.ac-body{padding:24px}
+.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cred-item{background:var(--bg3);border:1px solid var(--gray3);border-radius:10px;padding:14px}
+.cred-label{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:8px}
+.cred-val-wrap{display:flex;align-items:center;gap:8px}
+.cred-val{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--white);letter-spacing:.5px;flex:1;overflow:hidden;text-overflow:ellipsis}
+.copy-btn{background:rgba(230,0,0,.1);border:1px solid rgba(230,0,0,.2);color:var(--red);padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
+.copy-btn:hover{background:var(--red);color:white}
+.copy-btn.copied{background:#00cc66;border-color:#00cc66;color:white}
+.ac-footer{padding:16px 24px;border-top:1px solid var(--gray3);display:flex;gap:10px}
+.dl-btn{display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--gray3);color:var(--gray);padding:8px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.dl-btn:hover{border-color:var(--red);color:var(--red)}
+
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;position:relative}
+.how-grid::before{content:'';position:absolute;top:40px;left:calc(25% / 2);right:calc(25% / 2);height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.4}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;position:relative}
+.step-num{width:80px;height:80px;border-radius:50%;background:var(--bg2);border:2px solid rgba(230,0,0,.3);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;color:var(--red);margin-bottom:20px;position:relative;z-index:1;transition:all .3s}
+.step:hover .step-num{background:rgba(230,0,0,.1);border-color:var(--red);box-shadow:0 0 30px rgba(230,0,0,.3)}
+.step-title{font-size:16px;font-weight:800;margin-bottom:8px}
+.step-desc{font-size:13px;color:var(--gray);line-height:1.6}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.testi-card{background:var(--bg2);border:1px solid var(--gray3);border-radius:16px;padding:24px;transition:all .3s}
+.testi-card:hover{border-color:rgba(230,0,0,.3);transform:translateY(-4px)}
+.testi-stars{display:flex;gap:3px;margin-bottom:16px}
+.testi-stars span{color:var(--red);font-size:16px}
+.testi-text{font-size:15px;color:var(--gray);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:white}
+.testi-name{font-weight:700;font-size:14px}
+.testi-loc{font-size:12px;color:var(--gray)}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,rgba(230,0,0,.08),rgba(8,8,8,0) 60%),var(--bg2);border:1px solid rgba(230,0,0,.15);border-radius:24px;padding:80px 60px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:600px;height:200px;background:radial-gradient(ellipse,rgba(230,0,0,.12),transparent 70%)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--gray3);padding:60px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:48px}
+.footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;margin-bottom:12px}
+.footer-logo span{color:var(--red)}
+.footer-desc{font-size:14px;color:var(--gray);line-height:1.7;max-width:280px;margin-bottom:20px}
+.footer-social{display:flex;gap:10px}
+.social-btn{width:36px;height:36px;background:var(--bg3);border:1px solid var(--gray3);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all .2s}
+.social-btn:hover{border-color:var(--red);background:rgba(230,0,0,.1)}
+.footer-col h4{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--gray);font-weight:700;margin-bottom:20px}
+.footer-col a{display:block;font-size:14px;color:var(--gray);text-decoration:none;margin-bottom:10px;cursor:pointer;transition:color .2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid var(--gray3);padding-top:24px;display:flex;align-items:center;justify-content:space-between}
+.footer-bottom p{font-size:13px;color:var(--gray2)}
+
+/* TABS */
+.page{display:none}
+.page.active{display:block}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ADMIN PANEL */
+.admin-login{max-width:440px;margin:0 auto;padding:80px 24px}
+.admin-form{background:var(--bg2);border:1px solid rgba(230,0,0,.2);border-radius:20px;padding:40px}
+.admin-form h2{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;margin-bottom:8px}
+.admin-form p{color:var(--gray);font-size:14px;margin-bottom:32px}
+.admin-input{width:100%;background:var(--bg3);border:1px solid var(--gray3);border-radius:8px;padding:14px 16px;color:var(--white);font-size:15px;font-family:'Barlow',sans-serif;outline:none;transition:all .2s;margin-bottom:12px}
+.admin-input:focus{border-color:var(--red)}
+.admin-submit{width:100%;background:var(--red);color:white;border:none;padding:14px;border-radius:8px;font-size:15px;font-weight:800;cursor:pointer;transition:all .2s;margin-top:8px}
+.admin-submit:hover{background:var(--red2);box-shadow:0 4px 24px rgba(230,0,0,.4)}
+
+/* DASHBOARD */
+.dash-header{background:var(--bg2);border-bottom:1px solid var(--gray3);padding:20px 0;margin-bottom:0}
+.dash-nav{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.dash-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900}
+.dash-user{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--gray)}
+.user-avatar{width:36px;height:36px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:white}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.dash-stat{background:var(--bg2);border:1px solid var(--gray3);border-radius:12px;padding:20px 24px}
+.ds-label{font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:8px}
+.ds-val{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;line-height:1}
+.ds-val.red{color:var(--red)}
+.ds-val.green{color:#00cc66}
+
+/* SCROLL BAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gray3);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--red)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero-content{grid-template-columns:1fr;gap:40px}
+  .hero-right{display:none}
+  .how-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .benefits-grid{grid-template-columns:1fr}
+  .cred-grid{grid-template-columns:1fr}
+  .dash-stats{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-logo">AKB<span style="color:var(--red)">+</span></div>
+  <div class="pre-bar-wrap"><div class="pre-bar"></div></div>
+  <div class="pre-txt">Cargando tienda...</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">AKB<span>+</span></div>
+    <div class="nav-links">
+      <a onclick="showPage('home')">Inicio</a>
+      <a onclick="scrollToCats()">Categorías</a>
+      <a onclick="showPage('accounts')">Mis Cuentas <span class="nav-badge">3</span></a>
+      <a onclick="showPage('dashboard')">Dashboard</a>
+      <a onclick="showPage('admin')">Admin</a>
+      <a class="nav-cta" onclick="showPage('home')">Comprar Ahora</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOMEPAGE ═══════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg">
+      <canvas class="hero-canvas" id="particleCanvas"></canvas>
+      <div class="grid-overlay"></div>
+      <div class="hero-grad"></div>
+    </div>
+    <div class="hero-content container">
+      <div>
+        <div class="hero-badge"><div class="hero-dot"></div>Entrega Instantánea Garantizada</div>
+        <h1>Cuentas <span class="red">PRO</span><br><span class="outline">BARATAS</span><br>& PREMIUM</h1>
+        <p class="hero-sub">CapCut, VEED, InVideo, HeyGen y más desde <strong>$2/mes</strong>. Acceso inmediato en segundos.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="scrollToProds()">🔥 Explorar Cuentas</button>
+          <button class="btn-secondary" onclick="scrollToCats()">Ver Categorías →</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">2,4<span>K+</span></div><div class="stat-label">Clientes</div></div>
+          <div class="stat"><div class="stat-num">99<span>%</span></div><div class="stat-label">Satisfacción</div></div>
+          <div class="stat"><div class="stat-num">5<span>s</span></div><div class="stat-label">Entrega</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card-preview">
+          <div class="hcp-header">
+            <span class="hcp-title">Cuentas disponibles</span>
+            <span class="hcp-live">En vivo</span>
+          </div>
+          <div class="mini-card" onclick="openModal('capcut')">
+            <div class="mc-icon" style="background:rgba(0,0,0,.4)">✂️</div>
+            <div class="mc-info"><div class="mc-name">CapCut Pro</div><div class="mc-meta">Shared · 1 mes</div></div>
+            <div class="mc-price"><div class="mc-amount">$2.99</div><div class="mc-badge badge-shared">Shared</div></div>
+          </div>
+          <div class="mini-card" onclick="openModal('veed')">
+            <div class="mc-icon" style="background:rgba(100,0,200,.2)">🎬</div>
+            <div class="mc-info"><div class="mc-name">VEED Pro</div><div class="mc-meta">Private · 1 mes</div></div>
+            <div class="mc-price"><div class="mc-amount">$5.99</div><div class="mc-badge badge-priv">Private</div></div>
+          </div>
+          <div class="mini-card" onclick="openModal('invideo')">
+            <div class="mc-icon" style="background:rgba(230,100,0,.15)">🎥</div>
+            <div class="mc-info"><div class="mc-name">InVideo AI</div><div class="mc-meta">Shared · 1 mes</div></div>
+            <div class="mc-price"><div class="mc-amount">$3.49</div><div class="mc-badge badge-shared">Shared</div></div>
+          </div>
+          <div class="hcp-footer">
+            <span class="hcp-foot-txt">47 cuentas disponibles</span>
+            <button class="hcp-foot-btn" onclick="scrollToProds()">Ver todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-track">
+      <div class="trust-item"><span class="trust-icon">⚡</span>Entrega en <span class="trust-val">&nbsp;5 segundos</span></div>
+      <div class="trust-item"><span class="trust-icon">🔒</span>Pago <span class="trust-val">&nbsp;100% Seguro</span></div>
+      <div class="trust-item"><span class="trust-icon">⭐</span><span class="trust-val">4.9/5</span>&nbsp;valoración</div>
+      <div class="trust-item"><span class="trust-icon">♻️</span><span class="trust-val">Reposición</span>&nbsp;garantizada</div>
+      <div class="trust-item"><span class="trust-icon">💳</span>Stripe · Apple Pay · Google Pay</div>
+      <div class="trust-item"><span class="trust-icon">🌍</span><span class="trust-val">2,400+</span>&nbsp;clientes satisfechos</div>
+      <div class="trust-item"><span class="trust-icon">⚡</span>Entrega en <span class="trust-val">&nbsp;5 segundos</span></div>
+      <div class="trust-item"><span class="trust-icon">🔒</span>Pago <span class="trust-val">&nbsp;100% Seguro</span></div>
+      <div class="trust-item"><span class="trust-icon">⭐</span><span class="trust-val">4.9/5</span>&nbsp;valoración</div>
+      <div class="trust-item"><span class="trust-icon">♻️</span><span class="trust-val">Reposición</span>&nbsp;garantizada</div>
+      <div class="trust-item"><span class="trust-icon">💳</span>Stripe · Apple Pay · Google Pay</div>
+      <div class="trust-item"><span class="trust-icon">🌍</span><span class="trust-val">2,400+</span>&nbsp;clientes satisfechos</div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section id="cats-section">
+    <div class="container">
+      <div class="section-tag">Explorar</div>
+      <div class="section-title">Categorías <span style="color:var(--red)">Populares</span></div>
+      <div class="section-sub">Todas las herramientas de creación de contenido que necesitas.</div>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="scrollToProds()"><div class="cat-emoji">✂️</div><div class="cat-name">CapCut Pro</div><div class="cat-count">12 disponibles</div><div class="cat-arrow">→</div></div>
+        <div class="cat-card" onclick="scrollToProds()"><div class="cat-emoji">🎬</div><div class="cat-name">VEED Pro</div><div class="cat-count">8 disponibles</div><div class="cat-arrow">→</div></div>
+        <div class="cat-card" onclick="scrollToProds()"><div class="cat-emoji">🎥</div><div class="cat-name">InVideo AI</div><div class="cat-count">15 disponibles</div><div class="cat-arrow">→</div></div>
+        <div class="cat-card" onclick="scrollToProds()"><div class="cat-emoji">🤖</div><div class="cat-name">HeyGen</div><div class="cat-count">5 disponibles</div><div class="cat-arrow">→</div></div>
+        <div class="cat-card" onclick="scrollToProds()"><div class="cat-emoji">✈️</div><div class="cat-name">Runway ML</div><div class="cat-count">6 disponibles</div><div class="cat-arrow">→</div></div>
+        <div class="cat-card" onclick="scrollToProds()"><div class="cat-emoji">🎞️</div><div class="cat-name">Opus Clip</div><div class="cat-count">9 disponibles</div><div class="cat-arrow">→</div></div>
+        <div class="cat-card" onclick="scrollToProds()"><div class="cat-emoji">🎨</div><div class="cat-name">Canva Pro</div><div class="cat-count">20 disponibles</div><div class="cat-arrow">→</div></div>
+        <div class="cat-card" onclick="scrollToProds()"><div class="cat-emoji">🖼️</div><div class="cat-name">Adobe CC</div><div class="cat-count">3 disponibles</div><div class="cat-arrow">→</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="prods-section" style="background:var(--bg2);border-top:1px solid var(--gray3);border-bottom:1px solid var(--gray3)">
+    <div class="container">
+      <div class="prod-header">
+        <div>
+          <div class="section-tag">Tienda</div>
+          <div class="section-title">Todos los <span style="color:var(--red)">Productos</span></div>
+        </div>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="setFilter(this,'all')">Todos</button>
+        <button class="filter-btn" onclick="setFilter(this,'shared')">Shared</button>
+        <button class="filter-btn" onclick="setFilter(this,'private')">Private</button>
+        <button class="filter-btn" onclick="setFilter(this,'cheap')">Menos de $5</button>
+      </div>
+      <div class="prod-grid" style="margin-top:32px" id="prodGrid">
+        <!-- Cards rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="container">
+      <div style="text-align:center">
+        <div class="section-tag">Proceso</div>
+        <div class="section-title">Cómo <span style="color:var(--red)">Funciona</span></div>
+      </div>
+      <div class="how-grid">
+        <div class="step"><div class="step-num">01</div><div class="step-title">Elige tu cuenta</div><div class="step-desc">Selecciona el plan que necesitas entre nuestra amplia gama de herramientas pro.</div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-title">Paga con Stripe</div><div class="step-desc">Pago 100% seguro con tarjeta, Apple Pay o Google Pay en segundos.</div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-title">Entrega instantánea</div><div class="step-desc">Recibe tus credenciales en tu email y en tu dashboard en menos de 5 segundos.</div></div>
+        <div class="step"><div class="step-num">04</div><div class="step-title">¡Empieza a crear!</div><div class="step-desc">Accede al panel "Mis Cuentas" y copia tus credenciales con un solo click.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section style="background:var(--bg2);border-top:1px solid var(--gray3)">
+    <div class="container">
+      <div class="section-tag" style="text-align:center">Opiniones</div>
+      <div class="section-title" style="text-align:center">Lo que dicen nuestros <span style="color:var(--red)">Clientes</span></div>
+      <div class="testi-grid">
+        <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><div class="testi-text">"Compré CapCut Pro y en literalmente 3 segundos ya tenía mis credenciales. Increíble servicio, lo recomiendo 100%."</div><div class="testi-author"><div class="testi-avatar">M</div><div><div class="testi-name">Miguel R.</div><div class="testi-loc">Colombia</div></div></div></div>
+        <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><div class="testi-text">"El mejor precio que encontré para VEED Pro. La cuenta funcionó perfectamente todo el mes. Ya compré la renovación."</div><div class="testi-author"><div class="testi-avatar">S</div><div><div class="testi-name">Sofia L.</div><div class="testi-loc">México</div></div></div></div>
+        <div class="testi-card"><div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><div class="testi-text">"Llevo 4 meses comprando aquí. HeyGen y Runway ML a precios imbatibles. Soporte muy rápido cuando tuve un problema."</div><div class="testi-author"><div class="testi-avatar">A</div><div><div class="testi-name">Alejandro V.</div><div class="testi-loc">Argentina</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container">
+      <div class="cta-section">
+        <div class="section-tag" style="text-align:center">Oferta limitada</div>
+        <div class="section-title" style="text-align:center">¿Listo para crear<br>contenido <span style="color:var(--red)">PRO?</span></div>
+        <p style="color:var(--gray);font-size:18px;max-width:500px;margin:16px auto 40px;line-height:1.6">Accede a las mejores herramientas de edición y IA por una fracción del precio oficial.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-primary" onclick="scrollToProds()">🔥 Comprar Ahora</button>
+          <button class="btn-secondary" onclick="showPage('accounts')">Ver Demo de Cuentas</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">AKB<span>+</span></div>
+          <div class="footer-desc">La mejor tienda de cuentas compartidas y privadas. Herramientas de edición pro al mejor precio.</div>
+          <div class="footer-social">
+            <div class="social-btn">📘</div>
+            <div class="social-btn">📸</div>
+            <div class="social-btn">🐦</div>
+            <div class="social-btn">💬</div>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Tienda</h4><a>CapCut Pro</a><a>VEED Pro</a><a>InVideo AI</a><a>HeyGen</a><a>Runway ML</a></div>
+        <div class="footer-col"><h4>Cuenta</h4><a onclick="showPage('dashboard')">Dashboard</a><a onclick="showPage('accounts')">Mis Cuentas</a><a>Soporte</a><a>FAQ</a></div>
+        <div class="footer-col"><h4>Legal</h4><a>Términos</a><a>Privacidad</a><a>Reembolsos</a><a>Contacto</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 AKB+ · Todos los derechos reservados</p><p style="color:var(--gray2);font-size:13px">🔒 Pagos procesados por Stripe</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ MIS CUENTAS ═══════════════ -->
+<div id="page-accounts" class="page">
+  <div style="padding-top:80px">
+    <div class="dash-header"><div class="dash-nav"><div class="dash-title">Mis Cuentas <span style="color:var(--red)">Compradas</span></div><div class="dash-user"><div class="user-avatar">U</div>usuario@gmail.com</div></div></div>
+    <div class="container" style="padding-top:32px">
+      <div class="account-card">
+        <div class="ac-header">
+          <div class="ac-icon">✂️</div>
+          <div class="ac-info">
+            <div class="ac-name">CapCut Pro — Plan Compartido</div>
+            <div class="ac-meta"><span>Comprado: 1 Ene 2025</span><span>Expira: 1 Feb 2025</span><span>ID: #ORD-7821</span></div>
+          </div>
+          <div class="ac-status">● Activa</div>
+        </div>
+        <div class="ac-body">
+          <div class="cred-grid">
+            <div class="cred-item"><div class="cred-label">Email</div><div class="cred-val-wrap"><div class="cred-val">capcut.pro2025@gmail.com</div><button class="copy-btn" onclick="copyText(this,'capcut.pro2025@gmail.com')">Copiar</button></div></div>
+            <div class="cred-item"><div class="cred-label">Password</div><div class="cred-val-wrap"><div class="cred-val">AKB+Cc2025!</div><button class="copy-btn" onclick="copyText(this,'AKB+Cc2025!')">Copiar</button></div></div>
+            <div class="cred-item"><div class="cred-label">Tipo de cuenta</div><div class="cred-val-wrap"><div class="cred-val">Compartida (Shared)</div></div></div>
+            <div class="cred-item"><div class="cred-label">Notas</div><div class="cred-val-wrap"><div class="cred-val" style="font-size:13px;font-family:'Barlow',sans-serif">No cambiar password. Solo editar.</div></div></div>
+          </div>
+        </div>
+        <div class="ac-footer">
+          <button class="dl-btn">📥 Descargar credenciales</button>
+          <button class="dl-btn">🔄 Solicitar reposición</button>
+          <button class="dl-btn">💬 Soporte</button>
+        </div>
+      </div>
+      <div class="account-card">
+        <div class="ac-header">
+          <div class="ac-icon">🎬</div>
+          <div class="ac-info">
+            <div class="ac-name">VEED Pro — Plan Privado</div>
+            <div class="ac-meta"><span>Comprado: 15 Ene 2025</span><span>Expira: 15 Feb 2025</span><span>ID: #ORD-7834</span></div>
+          </div>
+          <div class="ac-status">● Activa</div>
+        </div>
+        <div class="ac-body">
+          <div class="cred-grid">
+            <div class="cred-item"><div class="cred-label">Email</div><div class="cred-val-wrap"><div class="cred-val">veed.private99@outlook.com</div><button class="copy-btn" onclick="copyText(this,'veed.private99@outlook.com')">Copiar</button></div></div>
+            <div class="cred-item"><div class="cred-label">Password</div><div class="cred-val-wrap"><div class="cred-val">V33d#Priv2025</div><button class="copy-btn" onclick="copyText(this,'V33d#Priv2025')">Copiar</button></div></div>
+            <div class="cred-item"><div class="cred-label">Pregunta de seguridad</div><div class="cred-val-wrap"><div class="cred-val" style="font-size:13px;font-family:'Barlow',sans-serif">Mi primera mascota: Firulais</div><button class="copy-btn" onclick="copyText(this,'Firulais')">Copiar</button></div></div>
+            <div class="cred-item"><div class="cred-label">Tipo de cuenta</div><div class="cred-val-wrap"><div class="cred-val">Privada (solo tú)</div></div></div>
+          </div>
+        </div>
+        <div class="ac-footer">
+          <button class="dl-btn">📥 Descargar credenciales</button>
+          <button class="dl-btn">🔄 Solicitar reposición</button>
+          <button class="dl-btn">💬 Soporte</button>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:32px">
+        <button class="btn-primary" onclick="scrollToProds();showPage('home')">🔥 Comprar más cuentas</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<div id="page-dashboard" class="page">
+  <div style="padding-top:80px">
+    <div class="dash-header"><div class="dash-nav"><div class="dash-title">Dashboard <span style="color:var(--red)">Cliente</span></div><div class="dash-user"><div class="user-avatar">U</div>usuario@gmail.com</div></div></div>
+    <div class="container" style="padding-top:32px">
+      <div class="dash-stats">
+        <div class="dash-stat"><div class="ds-label">Compras totales</div><div class="ds-val red">3</div></div>
+        <div class="ds-val-wrap dash-stat"><div class="ds-label">Cuentas activas</div><div class="ds-val green">2</div></div>
+        <div class="dash-stat"><div class="ds-label">Total gastado</div><div class="ds-val">$12.47</div></div>
+        <div class="dash-stat"><div class="ds-label">Próx. renovación</div><div class="ds-val" style="font-size:22px">1 Feb</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">
+        <div>
+          <div style="font-size:18px;font-weight:800;margin-bottom:16px">Historial de pedidos</div>
+          <div style="background:var(--bg2);border:1px solid var(--gray3);border-radius:16px;overflow:hidden">
+            <table style="width:100%;border-collapse:collapse">
+              <thead><tr style="background:var(--bg3);border-bottom:1px solid var(--gray3)">
+                <th style="padding:14px 20px;text-align:left;font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px">Pedido</th>
+                <th style="padding:14px 20px;text-align:left;font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px">Producto</th>
+                <th style="padding:14px 20px;text-align:left;font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px">Precio</th>
+                <th style="padding:14px 20px;text-align:left;font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px">Estado</th>
+              </tr></thead>
+              <tbody>
+                <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:14px 20px;font-size:14px;color:var(--gray)">#7821</td><td style="padding:14px 20px;font-size:14px;font-weight:600">CapCut Pro</td><td style="padding:14px 20px;font-size:14px;color:var(--red);font-weight:700">$2.99</td><td style="padding:14px 20px"><span style="background:rgba(0,204,102,.1);color:#00cc66;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700">Entregado</span></td></tr>
+                <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:14px 20px;font-size:14px;color:var(--gray)">#7834</td><td style="padding:14px 20px;font-size:14px;font-weight:600">VEED Pro</td><td style="padding:14px 20px;font-size:14px;color:var(--red);font-weight:700">$5.99</td><td style="padding:14px 20px"><span style="background:rgba(0,204,102,.1);color:#00cc66;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700">Entregado</span></td></tr>
+                <tr><td style="padding:14px 20px;font-size:14px;color:var(--gray)">#7851</td><td style="padding:14px 20px;font-size:14px;font-weight:600">InVideo AI</td><td style="padding:14px 20px;font-size:14px;color:var(--red);font-weight:700">$3.49</td><td style="padding:14px 20px"><span style="background:rgba(255,100,0,.1);color:#FF6400;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700">Expirada</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:800;margin-bottom:16px">Acciones rápidas</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button class="btn-primary" style="width:100%;justify-content:center" onclick="showPage('accounts')">📋 Ver Mis Cuentas</button>
+            <button class="btn-secondary" style="width:100%;justify-content:center" onclick="scrollToProds();showPage('home')">🛒 Comprar más</button>
+            <button class="btn-secondary" style="width:100%;justify-content:center">💬 Contactar soporte</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN ═══════════════ -->
+<div id="page-admin" class="page">
+  <div style="padding-top:80px;min-height:100vh;display:flex;align-items:center">
+    <div style="width:100%">
+      <div class="admin-login" id="adminLogin">
+        <div class="admin-form">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:900;margin-bottom:4px">AKB<span style="color:var(--red)">+</span></div>
+          <h2>Panel <span style="color:var(--red)">Admin</span></h2>
+          <p>Acceso exclusivo para administradores</p>
+          <input class="admin-input" type="email" placeholder="Admin email" id="adminEmail">
+          <input class="admin-input" type="password" placeholder="Contraseña" id="adminPass">
+          <button class="admin-submit" onclick="adminLogin()">Entrar al Panel →</button>
+        </div>
+      </div>
+      <div class="container" id="adminPanel" style="display:none;padding-top:32px;padding-bottom:80px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px">
+          <div><div class="section-tag">Admin</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900">Panel de <span style="color:var(--red)">Control</span></div></div>
+          <button class="btn-primary" onclick="document.getElementById('addModal').style.display='flex'">+ Agregar Cuenta</button>
+        </div>
+        <div class="dash-stats" style="margin-bottom:32px">
+          <div class="dash-stat"><div class="ds-label">Cuentas en stock</div><div class="ds-val red">47</div></div>
+          <div class="dash-stat"><div class="ds-label">Vendidas hoy</div><div class="ds-val green">12</div></div>
+          <div class="dash-stat"><div class="ds-label">Ingresos hoy</div><div class="ds-val">$38.40</div></div>
+          <div class="dash-stat"><div class="ds-label">Clientes totales</div><div class="ds-val">2,413</div></div>
+        </div>
+        <div style="background:var(--bg2);border:1px solid var(--gray3);border-radius:16px;overflow:hidden">
+          <div style="padding:20px 24px;border-bottom:1px solid var(--gray3);font-size:16px;font-weight:800">Cuentas en inventario</div>
+          <table style="width:100%;border-collapse:collapse">
+            <thead><tr style="background:var(--bg3)">
+              <th style="padding:12px 20px;text-align:left;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px">Producto</th>
+              <th style="padding:12px 20px;text-align:left;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px">Email</th>
+              <th style="padding:12px 20px;text-align:left;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px">Tipo</th>
+              <th style="padding:12px 20px;text-align:left;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px">Precio</th>
+              <th style="padding:12px 20px;text-align:left;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px">Estado</th>
+              <th style="padding:12px 20px;text-align:left;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px">Acciones</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:14px 20px;font-weight:700">✂️ CapCut Pro</td><td style="padding:14px 20px;font-size:13px;color:var(--gray)">capcut.pro2025@gmail.com</td><td style="padding:14px 20px"><span class="mc-badge badge-shared" style="display:inline">Shared</span></td><td style="padding:14px 20px;font-weight:700;color:var(--red)">$2.99</td><td style="padding:14px 20px"><span style="background:rgba(255,165,0,.1);color:orange;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700">Disponible</span></td><td style="padding:14px 20px"><button style="background:rgba(230,0,0,.1);border:1px solid rgba(230,0,0,.2);color:var(--red);padding:5px 10px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer">Editar</button></td></tr>
+              <tr style="border-bottom:1px solid var(--gray3)"><td style="padding:14px 20px;font-weight:700">🎬 VEED Pro</td><td style="padding:14px 20px;font-size:13px;color:var(--gray)">veed.private99@outlook.com</td><td style="padding:14px 20px"><span class="mc-badge badge-priv" style="display:inline">Private</span></td><td style="padding:14px 20px;font-weight:700;color:var(--red)">$5.99</td><td style="padding:14px 20px"><span style="background:rgba(0,204,102,.1);color:#00cc66;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700">Vendida</span></td><td style="padding:14px 20px"><button style="background:rgba(230,0,0,.1);border:1px solid rgba(230,0,0,.2);color:var(--red);padding:5px 10px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer">Editar</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Add Account Modal -->
+      <div id="addModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:600;align-items:center;justify-content:center;backdrop-filter:blur(8px)">
+        <div style="background:var(--bg2);border:1px solid rgba(230,0,0,.2);border-radius:20px;width:min(90vw,540px);padding:36px;position:relative">
+          <button onclick="document.getElementById('addModal').style.display='none'" style="position:absolute;top:16px;right:16px;background:var(--bg3);border:1px solid var(--gray3);color:var(--gray);width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer">×</button>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;margin-bottom:4px">Agregar <span style="color:var(--red)">Cuenta</span></div>
+          <p style="color:var(--gray);font-size:14px;margin-bottom:24px">Sube una nueva cuenta al inventario</p>
+          <div class="form-group"><label class="form-label">Producto</label><select class="form-input" style="cursor:pointer"><option>CapCut Pro</option><option>VEED Pro</option><option>InVideo AI</option><option>HeyGen</option><option>Runway ML</option></select></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" placeholder="cuenta@email.com"></div>
+            <div class="form-group"><label class="form-label">Password</label><input class="form-input" placeholder="Contraseña"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Precio ($)</label><input class="form-input" placeholder="2.99" type="number"></div>
+            <div class="form-group"><label class="form-label">Tipo</label><select class="form-input" style="cursor:pointer"><option>Shared</option><option>Private</option></select></div>
+          </div>
+          <div class="form-group"><label class="form-label">Duración</label><select class="form-input" style="cursor:pointer"><option>1 mes</option><option>3 meses</option><option>6 meses</option><option>1 año</option></select></div>
+          <div class="form-group"><label class="form-label">Notas adicionales</label><input class="form-input" placeholder="Instrucciones especiales..."></div>
+          <button class="buy-big" onclick="document.getElementById('addModal').style.display='none';alert('✅ Cuenta agregada al inventario')">Agregar al Inventario</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModalBtn()">×</button>
+    <div class="modal-hero">
+      <div class="modal-icon" id="mIcon">✂️</div>
+      <div class="modal-h">
+        <h2 id="mTitle">CapCut Pro</h2>
+        <p id="mSub">Cuenta compartida · Entrega en 5 segundos</p>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <span class="star">★★★★★</span>
+          <span style="font-size:14px;font-weight:700">5.0</span>
+          <span style="font-size:14px;color:var(--gray)">(248 reseñas)</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div id="mDesc" style="font-size:15px;color:var(--gray);line-height:1.7;margin-bottom:20px"></div>
+      <div class="benefits-grid" id="mBenefits"></div>
+      <div class="price-box">
+        <div class="price-left"><div class="old" id="mOld"></div><div class="new" id="mPrice">$2.99</div><div class="per">/mes</div></div>
+        <div class="save-badge" id="mSave">Ahorra 85%</div>
+      </div>
+      <!-- CHECKOUT -->
+      <div class="checkout-section">
+        <div class="checkout-title">💳 Checkout Seguro</div>
+        <div class="payment-methods">
+          <div class="pay-method active">Tarjeta</div>
+          <div class="pay-method">🍎 Apple Pay</div>
+          <div class="pay-method">G Pay</div>
+        </div>
+        <div class="form-group"><label class="form-label">Email (recibirás tus credenciales aquí)</label><input class="form-input" type="email" placeholder="tu@email.com"></div>
+        <div class="form-group"><label class="form-label">Nombre en la tarjeta</label><input class="form-input" placeholder="Juan García"></div>
+        <div class="form-group"><label class="form-label">Número de tarjeta</label><input class="form-input" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Vencimiento</label><input class="form-input" placeholder="MM/AA" maxlength="5"></div>
+          <div class="form-group"><label class="form-label">CVV</label><input class="form-input" placeholder="123" maxlength="3"></div>
+        </div>
+        <button class="buy-big" id="buyBtn" onclick="processPayment()">🔒 Pagar Ahora — <span id="payAmount">$2.99</span></button>
+        <div class="guarantee">🔒 Pago 100% seguro vía Stripe · SSL cifrado</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="successOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:600;align-items:center;justify-content:center;backdrop-filter:blur(8px)">
+  <div style="background:var(--bg2);border:2px solid rgba(0,204,102,.3);border-radius:20px;padding:48px;text-align:center;max-width:480px;width:90%">
+    <div style="font-size:72px;margin-bottom:16px;animation:preGlow 1s infinite alternate">✅</div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:900;margin-bottom:8px">¡Pago <span style="color:#00cc66">Exitoso!</span></div>
+    <p style="color:var(--gray);font-size:16px;margin-bottom:32px;line-height:1.6">Tus credenciales han sido enviadas a tu email y están disponibles en tu dashboard.</p>
+    <button class="btn-primary" style="margin:0 auto" onclick="showPage('accounts');document.getElementById('successOverlay').style.display='none';closeModalBtn()">📋 Ver Mis Cuentas</button>
+    <p style="color:var(--gray2);font-size:12px;margin-top:16px">Revisa también tu bandeja de spam</p>
+  </div>
+</div>
+
+<script>
+const products=[
+  {id:'capcut',icon:'✂️',name:'CapCut Pro',type:'Shared',price:2.99,was:19.99,save:'85%',badge:'hot',badgeLabel:'🔥 HOT',bg:'rgba(0,0,0,.5)',desc:'Accede a todas las funciones premium de CapCut incluyendo efectos, plantillas Pro, sin marca de agua y más. Cuenta compartida de alto rendimiento.',benefits:['Sin marca de agua','Efectos premium','Plantillas exclusivas','Fuentes adicionales','Sin anuncios']},
+  {id:'veed',icon:'🎬',name:'VEED Pro',type:'Private',price:5.99,was:24.99,save:'76%',badge:'pop',badgeLabel:'⭐ POPULAR',bg:'rgba(100,0,200,.15)',desc:'VEED Pro privado solo para ti. Edición de video avanzada, subtítulos automáticos con IA, grabador de pantalla y más.',benefits:['Cuenta 100% privada','Subtítulos con IA','Exportación 4K','Grabador de pantalla','Sin límite de duración']},
+  {id:'invideo',icon:'🎥',name:'InVideo AI',type:'Shared',price:3.49,was:20.00,save:'83%',badge:'new',badgeLabel:'✨ NEW',bg:'rgba(230,100,0,.1)',desc:'Crea videos con IA en segundos. InVideo AI genera scripts, voces y videos completos automáticamente.',benefits:['Videos IA ilimitados','Voces en español','5000+ plantillas','Música libre de derechos','Exportación HD']},
+  {id:'heygen',icon:'🤖',name:'HeyGen',type:'Private',price:8.99,was:29.99,save:'70%',badge:'',badgeLabel:'',bg:'rgba(0,150,255,.08)',desc:'Crea avatares de IA hiperrealistas y videos de presentación profesionales sin grabar una sola vez.',benefits:['Avatares IA premium','Voz clonada','Multi-idioma','300 créditos/mes','Uso comercial']},
+  {id:'runway',icon:'✈️',name:'Runway ML',type:'Shared',price:6.99,was:35.00,save:'80%',badge:'hot',badgeLabel:'🔥 HOT',bg:'rgba(50,200,100,.08)',desc:'Generación de video con IA de última generación. Text-to-video, image-to-video y edición con IA.',benefits:['Text to video','Image to video','Inpainting con IA','125 créditos/mes','Exportación sin marca']},
+  {id:'canva',icon:'🎨',name:'Canva Pro',type:'Shared',price:2.49,was:16.99,save:'85%',badge:'',badgeLabel:'',bg:'rgba(100,200,255,.06)',desc:'Acceso completo a Canva Pro con millones de elementos premium, plantillas, efectos y herramientas de marca.',benefits:['100M+ elementos','Fondo removedor','Magic Resize','Plantillas premium','100GB almacenamiento']},
+];
+
+let currentProduct=null;
+
+function renderProducts(filter='all'){
+  const g=document.getElementById('prodGrid');
+  const filtered=products.filter(p=>{
+    if(filter==='shared')return p.type==='Shared';
+    if(filter==='private')return p.type==='Private';
+    if(filter==='cheap')return p.price<5;
+    return true;
+  });
+  g.innerHTML=filtered.map(p=>`
+    <div class="prod-card" onclick="openModal('${p.id}')">
+      <div class="pc-img" style="background:${p.bg}">
+        <div class="pc-img-bg"></div>
+        <span style="position:relative;z-index:1;font-size:56px">${p.icon}</span>
+        ${p.badge?`<div class="pc-badges"><div class="pc-badge ${p.badge}">${p.badgeLabel}</div></div>`:''}
+      </div>
+      <div class="pc-body">
+        <div class="pc-name">${p.name}</div>
+        <div class="pc-type">
+          <span class="type-pill ${p.type==='Shared'?'badge-shared':'badge-priv'}">${p.type}</span>
+          <span style="font-size:11px;color:var(--gray)">· 1 mes</span>
+        </div>
+        <div class="pc-stars">
+          <span class="star">★★★★★</span>
+          <span class="rating-num">5.0</span>
+          <span class="reviews">(${Math.floor(100+Math.random()*400)})</span>
+        </div>
+        <div class="pc-delivery">⚡ Entrega en 5 segundos</div>
+        <div class="pc-footer">
+          <div class="pc-price-wrap">
+            <div class="pc-was">$${p.was}</div>
+            <div class="pc-price">$${p.price.toFixed(2)}</div>
+            <div class="pc-period">/mes</div>
+          </div>
+          <button class="pc-buy">Comprar</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setFilter(btn,f){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(f);
+}
+
+function openModal(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  currentProduct=p;
+  document.getElementById('mIcon').textContent=p.icon;
+  document.getElementById('mTitle').textContent=p.name;
+  document.getElementById('mSub').textContent=`Cuenta ${p.type} · Entrega en 5 segundos`;
+  document.getElementById('mDesc').textContent=p.desc;
+  document.getElementById('mOld').textContent=`$${p.was}`;
+  document.getElementById('mPrice').textContent=`$${p.price.toFixed(2)}`;
+  document.getElementById('mSave').textContent=`Ahorra ${p.save}`;
+  document.getElementById('payAmount').textContent=`$${p.price.toFixed(2)}`;
+  document.getElementById('mBenefits').innerHTML=p.benefits.map(b=>`<div class="benefit"><div class="benefit-icon">✓</div>${b}</div>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(e){if(e.target===document.getElementById('modalOverlay'))closeModalBtn()}
+function closeModalBtn(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}
+
+function processPayment(){
+  const btn=document.getElementById('buyBtn');
+  btn.textContent='⏳ Procesando...';
+  btn.style.opacity='.7';
+  setTimeout(()=>{
+    btn.textContent='🔒 Pagar Ahora';
+    btn.style.opacity='1';
+    closeModalBtn();
+    document.getElementById('successOverlay').style.display='flex';
+  },2200);
+}
+
+function copyText(btn,txt){
+  navigator.clipboard.writeText(txt).catch(()=>{});
+  btn.textContent='✓ Copiado';
+  btn.classList.add('copied');
+  setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('copied')},2000);
+}
+
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function scrollToCats(){showPage('home');setTimeout(()=>document.getElementById('cats-section').scrollIntoView({behavior:'smooth'}),100)}
+function scrollToProds(){showPage('home');setTimeout(()=>document.getElementById('prods-section').scrollIntoView({behavior:'smooth'}),100)}
+
+function adminLogin(){
+  const e=document.getElementById('adminEmail').value;
+  const p=document.getElementById('adminPass').value;
+  if(e&&p){
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+  } else alert('Ingresa tus credenciales de admin');
+}
+
+// PARTICLE SYSTEM
+function initParticles(){
+  const canvas=document.getElementById('particleCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  const particles=[];
+  for(let i=0;i<60;i++){
+    particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,size:Math.random()*2+.5,opacity:Math.random()*.4+.05});
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=canvas.width;
+      if(p.x>canvas.width)p.x=0;
+      if(p.y<0)p.y=canvas.height;
+      if(p.y>canvas.height)p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fillStyle=`rgba(230,0,0,${p.opacity})`;
+      ctx.fill();
+    });
+    particles.forEach((p,i)=>{
+      particles.slice(i+1).forEach(q=>{
+        const d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<120){
+          ctx.beginPath();
+          ctx.moveTo(p.x,p.y);
+          ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle=`rgba(230,0,0,${(1-d/120)*.08})`;
+          ctx.lineWidth=.5;
+          ctx.stroke();
+        }
+      });
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+  window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight});
+}
+
+// SCROLL REVEAL
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+// INIT
+window.addEventListener('load',()=>{
+  renderProducts();
+  initParticles();
+  initReveal();
+  setTimeout(()=>{
+    document.getElementById('preloader').classList.add('hide');
+    setTimeout(()=>document.getElementById('preloader').remove(),600);
+  },2000);
+});
+</script>
+</body>
+</html>
